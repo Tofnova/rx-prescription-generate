@@ -33,19 +33,21 @@
   --transition: 0.25s ease;
 }
 
-.clock{
+.clock {
   font-family: clockFont;
   font-size: 10rem;
   color: #fff;
 }
-.wach{
+
+.wach {
   background-color: #ffffff36;
   color: #fff;
   border-radius: 10px;
   padding: 15px;
   text-align: right;
 }
-.diman{
+
+.diman {
   color: #fff;
 }
 
@@ -145,7 +147,7 @@ button {
   color: #fff;
 }
 
-.gap{
+.gap {
   gap: 10px;
 }
 
@@ -283,7 +285,7 @@ input:focus {
   display: flex;
 }
 
-.ccOg fieldset{
+.ccOg fieldset {
   background-color: #fff;
   border: 1px dashed #e2e2e2;
   border-radius: 10px;
@@ -798,11 +800,12 @@ input:focus {
 }
 
 
-.opction{
+.opction {
   display: flex;
   justify-content: center;
   align-items: center;
 }
+
 .opction input[type="checkbox"] {
   appearance: none;
   -webkit-appearance: none;
@@ -945,11 +948,13 @@ input:focus {
 .navIcon {
   font-size: 24px;
 }
-.unpear{
+
+.unpear {
   color: #fff;
-    text-transform: uppercase;
+  text-transform: uppercase;
 }
-.tixo{
+
+.tixo {
   height: 100vh;
   width: 100%;
 }
@@ -957,7 +962,7 @@ input:focus {
 
 .uiTopNav {
   padding: 15px;
-background-color: #ffffff23;
+  background-color: #ffffff23;
   margin: 10px;
   border-radius: 10px;
 }
@@ -1502,7 +1507,7 @@ pre {
   border-radius: 10px;
 }
 
-.btn_tap{
+.btn_tap {
   padding: 10px;
   outline: none;
   border-radius: 8px;
@@ -1513,7 +1518,8 @@ pre {
   justify-content: center;
   align-items: center;
 }
-.medinet{
+
+.medinet {
   display: flex;
   gap: 20px;
   border-bottom: 1px dashed #ccc;
@@ -1521,6 +1527,104 @@ pre {
   padding: 10px;
 }
 
+.dLine .dpath {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: dDraw 1s ease forwards;
+}
+
+.dLine .darea {
+  opacity: 0;
+  animation: dFade .8s .5s ease forwards;
+}
+
+@keyframes dDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes dFade {
+  to {
+    opacity: 1;
+  }
+}
+
+.dLine .dpt {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform .2s ease;
+}
+
+.dLine .dpt.on {
+  transform: scale(1.5);
+}
+
+.dLine .dbadge {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  transition: transform .2s ease;
+}
+
+.dLine .dbadge.on {
+  transform: translateY(-4px) scale(1.15);
+}
+
+.dLine .dguide,
+.dLine .dtip {
+  opacity: 0;
+  transition: transform .28s cubic-bezier(.2, .8, .2, 1), opacity .2s ease;
+}
+
+.dLine .dguide.on,
+.dLine .dtip.on {
+  opacity: 1;
+}
+
+/* .dCard2 {
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+} */
+
+/* .wx {
+  text-align: center;
+  width: 340px;
+  background: var(--card);
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+  border-radius: 12px;
+} */
+
+.wwc{
+  width: 340;
+}
+
+.refes b {
+  display: block;
+  font-size: 28px;
+  line-height: 1.1
+}
+
+.refes p {
+  color: var(--mute);
+  margin: 2px 0 10px;
+  font-size: 15px;
+}
+
+.w21 {
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  font-size: 13px
+}
+
+.w21 span {
+  background: var(--tint);
+  border-radius: 10px;
+  padding: 8px
+}
 
 @media (max-width: 800px) {
   .bottomNav {

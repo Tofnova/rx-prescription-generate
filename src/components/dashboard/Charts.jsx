@@ -1,9 +1,9 @@
 import React from "react";
 
-export function Stat({ value, label, sub, tone }) {
+export function Stat({ value, label, sub, tone ,cli }) {
   return (
     <div className={`dCard dStat ${tone || ""}`}>
-      <b>{value}</b>
+      <b>{value}<sup className="cli">{cli}</sup></b>
       <span>{label}</span>
       {sub ? <small>{sub}</small> : null}
     </div>
