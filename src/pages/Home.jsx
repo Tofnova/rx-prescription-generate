@@ -6,7 +6,10 @@ import { GiMedicinePills } from "react-icons/gi";
 import SiteName from "../hooks/SiteName";
 import { useClinicData } from "../hooks/getjson/useClinicData";
 import { Stat, Bars, Donut } from "../components/dashboard/Charts";
-import  useWeather  from "../components/wathear/useWeather";
+import useWeather from "../components/wathear/useWeather";
+import { useAyat } from "../components/islam/useAyat";
+import { IoReload } from "react-icons/io5";
+
 
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -50,7 +53,7 @@ function DayLine({ data }) {
   const tx = Math.min(Math.max(hp[0] + 12, L), W - R - tw);
   const ty = Math.max(hp[1] - th - 14, 4);
   const bw = (W - L - R) / Math.max(1, n - 1);
- 
+
   return (
     <svg className="dLine" viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", height: "auto", display: "block" }}>
       <defs>
@@ -189,7 +192,8 @@ export default function Home() {
     ["Records", "/insert/records", <FaNotesMedical />],
     ["Medicine", "/insert/medicine", <GiMedicinePills />],
   ];
- const { temperature, desc, windspeed, humidity } = useWeather();
+  const { temperature, desc, windspeed, humidity } = useWeather();
+  const { ayat, refresh, loadingx, errorx } = useAyat();
   return (
     <div className="dash">
       <header className="dHead">
@@ -216,6 +220,41 @@ export default function Home() {
 
       {s && (
         <>
+          <div className="dCard dGrid">
+
+            {loadingx && "লোড হচ্ছে..."}
+            {errorx && errorx}
+            {ayat && (
+              <div className="ayter">
+
+                <div className="rount">
+                  <p>
+                    {ayat.ayat_arbic}
+                  </p>
+                  <div className="toupe"></div>
+                  <p>
+                    {ayat.ayat_bangla}
+                  </p>
+                </div>
+
+                <div className="flex beet">
+                  <div className="flex center medel titix e1">
+                    সূরা {ayat.sura} - আয়াত {ayat.ayat_no} ({ayat.suara_no}:{ayat.ayat_no})
+                  </div>
+                  <div className="flex center medel titix e2">
+                   <div onClick={refresh} disabled={loading} className="flex center medel pointer padding">
+                    {loading ? "লোড হচ্ছে..." : <IoReload />}
+                   
+                   </div>
+                  </div>
+
+                </div>
+
+
+              </div>
+            )}
+
+          </div>
           <div className="dStats">
             <Stat value={s.patients} label="Patients" />
             <Stat value={s.records} label="Records" />
@@ -223,7 +262,7 @@ export default function Home() {
             <Stat value={s.cur} label="This month" sub={delta} />
             <Stat value={`${s.ret}%`} label="Returning patients" />
             <Stat value={s.avg} label="Avg medicines / Rx" />
-            <Stat value={temperature} cli={'°C'} label={desc} sub={"বাতাস: " + windspeed+" km/h ㅤㅤㅤㅤআর্দ্রতা: " + humidity + "%"} />
+            <Stat value={temperature} cli={'°C'} label={desc} sub={"বাতাস: " + windspeed + " km/h ㅤㅤㅤㅤআর্দ্রতা: " + humidity + "%"} />
           </div>
 
           <div className="dCard dWide dGrid">

@@ -1598,8 +1598,38 @@ pre {
   border-radius: 12px;
 } */
 
-.wwc{
+.wwc {
   width: 340;
+}
+
+.ayter {
+  border: 1px solid #4680ff;
+  border-radius: 10px;
+}
+
+.titix {
+  color: #4680ff;
+  padding: 5px ;
+}
+
+.rount {
+  padding: 10px;
+  text-align: center;
+}
+
+
+.e1{
+  border-top: 1px dashed #4680ff;
+  border-right: 1px dashed #4680ff;
+  border-top-right-radius: 10px;
+}
+.e2{
+  border-top: 1px dashed #4680ff;
+  border-left: 1px dashed #4680ff;
+  border-top-left-radius: 10px;
+}
+.toupe{
+  border-top: 0.5px dashed #4681ff53;
 }
 
 .refes b {
