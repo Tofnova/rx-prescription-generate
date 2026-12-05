@@ -78,20 +78,20 @@ export default function MedicineAddPrescription({ medicines = [], onAddMedicine 
     }
     //console.log(mnote)
     return (
-        <div className="center flex medel wrap gap10 animation">
+        <div className="center gap flex medel wrap gap10 animation">
             {/* Category */}
-            <div className="grap">
-                <label><GiMedicines /> Category</label>
+            <div className="uiInput">
+                <label><GiMedicines /></label>
                 <br />
-                <select className="select w120px" value={categore} onChange={e => setCategore(e.target.value)}>
+                <select className="w120px" value={categore} onChange={e => setCategore(e.target.value)}>
                     <option value={""}>Select</option>
                     {categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                 </select>
             </div>
 
             {/* Medicine */}
-            <div className="grap dropdownOpen">
-                <label><TbCategory /> Medicine Name</label>
+            <div className="uiInput dropdownOpen">
+                <label><TbCategory /></label>
                 <br />
 
                 <input
@@ -99,7 +99,7 @@ export default function MedicineAddPrescription({ medicines = [], onAddMedicine 
                     className="input w200px"
                     value={medicine}
                     onChange={e => setMedicine(e.target.value)}
-                    placeholder="Type keyword"
+                    placeholder=" Medicine Name"
                 />
                 <div className="dropDown w200px">
                     {
@@ -134,17 +134,16 @@ export default function MedicineAddPrescription({ medicines = [], onAddMedicine 
             </div>
 
             {/* Time Label */}
-            <div className="grap">
+            <div className="uiInput">
                 <label>
                     <MdAccessTime />
-                    Time Label
                 </label>
                 <br />
-                <div className="flex gap5 medel center">
+               
                     <input
                         type="text"
                         onClick={() => setTimeL1("")}
-                        className="input inputScroll"
+                        className="inputScroll"
                         placeholder="সকাল" value={timeL1}
                         onChange={e => setTimeL1(e.target.value)}
                         list="dataList"
@@ -161,7 +160,7 @@ export default function MedicineAddPrescription({ medicines = [], onAddMedicine 
                         <option value="1 + 0 + 0">1 + 0 + 0</option>
                     </datalist>
                  
-                    -
+                    
                    <select onChange={(e) => setTypeo(e.target.value)} className="input">
                     <option value="">Type...</option>
                   {
@@ -170,12 +169,12 @@ export default function MedicineAddPrescription({ medicines = [], onAddMedicine 
                     ))
                   }
                    </select>
-                </div>
+             
             </div>
 
             {/* Notes */}
-            <div className="grap dropdownOpen">
-                <label><MdOutlineEditNote /> Notes</label>
+            <div className="uiInput dropdownOpen">
+                <label><MdOutlineEditNote /> </label>
                 <br />
                 <input
                     type="text"
@@ -203,13 +202,13 @@ export default function MedicineAddPrescription({ medicines = [], onAddMedicine 
                 </div>
             </div>
             {/* Set Day */}
-            <div className="grap">
-                <label><MdOutlineToday /> Set Day</label>
+            <div className="uiInput">
+                <label><MdOutlineToday /></label>
                 <br />
 
                 <div className="flex gap5">
-                    <input type="text" className="input w50px inputScroll" placeholder="00" value={setDay1} onChange={e => setSetDay1(e.target.value)} />
-                    -
+                    <input type="text" className="w50px" placeholder="00" value={setDay1} onChange={e => setSetDay1(e.target.value)} />
+                    
                     <select className="select w80px" value={setDay2} onChange={e => setSetDay2(e.target.value)}>
                         <option value="">Types</option>
                         <option value="চলবে">চলবে</option>

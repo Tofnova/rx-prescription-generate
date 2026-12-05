@@ -187,7 +187,10 @@ export default function CcOeADVX_ray({ on_CC_OE_ADV_XRY }) {
               {
                  (
                   <div className="fx animation">
-                    <input className="fxInput" type="text" placeholder="C/C Input Value" value={ccNotesData} onInput={(e) => setCcNotesData(e.target.value)} />
+                    <input list="cclist" className="fxInput" type="text" placeholder="C/C Input Value" value={ccNotesData} onInput={(e) => setCcNotesData(e.target.value)} />
+                    <datalist id="cclist">
+                      <option value="1">1</option>
+                    </datalist>
                     <butto onClick={handelJsonCC} className="fxBtn flex center medel">
                       Add
                     </butto>

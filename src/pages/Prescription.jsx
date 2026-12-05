@@ -74,8 +74,9 @@ export default function Prescription() {
     return (
         <UiModiul>
             {/* <div>{JSON.stringify(prepctionAllData)}</div> */}
-            <div className="diman" >
-                <PresentAbbPrepction onAddPatient={setNewPatient} />
+            <div className="uiBox" >
+                <PresentAbbPrepction onAddPatient={setNewPatient} /> <div className="toupe"></div>
+                <br />
                 {
                     pNumber && (
                         <MedicineAddPrepction medicines={medicineData || []} onAddMedicine={setMedicineData} />

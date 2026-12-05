@@ -397,7 +397,50 @@ input:focus {
   border-radius: 4px;
 }
 
+.uiInput {
+  border: 1px solid #eee;
+  height: auto;
+  display: flex;
+  width: auto;
+  border-radius: 8px;
 
+}
+
+.uiInput>label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  background-color: #eee;
+  border-bottom-left-radius: 8px;
+  border-top-left-radius: 8px;
+}
+
+.uiInput>input , select {
+  padding: 10px;
+  outline: none;
+  border: none;
+  border-radius: 8px;
+  background-color: transparent
+}
+.gap{
+  gap: 10px;
+}
+.uiInput>button {
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  border-bottom-right-radius: 8px;
+  border-top-right-radius: 8px;
+  background-color: #c2477a;
+  color: #fff;
+  cursor: pointer;
+}
+.uiInput>button:hover{
+  background-color: #c05481;
+}
 
 
 .w50 {
@@ -1609,7 +1652,7 @@ pre {
 
 .titix {
   color: #4680ff;
-  padding: 5px ;
+  padding: 5px;
 }
 
 .rount {
@@ -1617,18 +1660,19 @@ pre {
   text-align: center;
 }
 
-
-.e1{
+.e1 {
   border-top: 1px dashed #4680ff;
   border-right: 1px dashed #4680ff;
   border-top-right-radius: 10px;
 }
-.e2{
+
+.e2 {
   border-top: 1px dashed #4680ff;
   border-left: 1px dashed #4680ff;
   border-top-left-radius: 10px;
 }
-.toupe{
+
+.toupe {
   border-top: 0.5px dashed #4681ff53;
 }
 

@@ -102,40 +102,32 @@ function PresentAbbPrepction({ onAddPatient }) {
         <>
 
             <div className="flex medel center box">
-                <div className="flex medel center">
+                <div className="flex medel center gap">
 
 
-                    <div className="grap">
+                    <div className="uiInput">
                         <label>
-                            <HiOutlinePhone /> Patient Phone Number
+                            <HiOutlinePhone />
                         </label>
-                        <br />
                         <input
                             value={number}
                             type="tel"
-                            className="input"
                             placeholder="01812345678"
                             onChange={(e) => setNumber(e.target.value)}
                         />
+                        <button onClick={handleNext} >
+                           <MdOutlineCheck />
+                        </button>
                     </div>
-
-
-                    <button
-                        className="btn styleBtn printBtn"
-                        style={{ marginTop: "10px" }}
-                        onClick={handleNext}
-                    >
-                        Check <MdOutlineCheck />
-                    </button>
 
 
 
 
                     {/* STEP 2 */}
 
-                    <div className="grap">
+                    <div className="uiInput">
                         <label>
-                            <FaRegUser /> Patient Name:
+                            <FaRegUser /> 
                         </label>
                         <br />
                         <input
@@ -156,27 +148,26 @@ function PresentAbbPrepction({ onAddPatient }) {
                         </datalist>
                     </div>
 
-                    <div className="grap">
+                    <div className="uiInput">
                         <label>
                             <MdEditCalendar /> Age:
                         </label>
                         <br />
                         <input
                             type="text"
-                            className="input w50px"
+                            className="w50px"
                             onChange={(e) => setAge(e.target.value)}
                             placeholder="00"
                             value={pxAge}
                         />
                     </div>
 
-                    <div className="grap">
+                    <div className="uiInput">
                         <label>
                             <PiGenderIntersexLight /> Sex:
                         </label>
                         <br />
                         <select
-                            className="select"
                             value={pSex}
                             onChange={(e) => setSex(e.target.value)}
                         >
