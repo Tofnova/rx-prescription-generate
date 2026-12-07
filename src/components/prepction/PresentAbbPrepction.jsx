@@ -24,18 +24,22 @@ function PresentAbbPrepction({ onAddPatient }) {
     const [pxAge, setAge] = useState("");
     const [pSex, setSex] = useState("");
     const [number, setNumber] = useState("");
-    // Next Step Button
-    const handleNext = () => {
-        if (!number) {
+
+
+    
+
+
+    const handleNext = (num = number) => {
+        if (!num) {
             toast.error("Please enter phone number");
             return;
         }
-        if (number.length !== 11) {
+        if (num.length !== 11) {
             toast.error("Phone number must be exactly 11 digits");
             return;
         }
 
-        const user = users.find(user => user.number === number);
+        const user = users?.find(u => u.number === num);
 
         if (user) {
             setName(user.name);
@@ -102,10 +106,12 @@ function PresentAbbPrepction({ onAddPatient }) {
         <>
 
             <div className="flex medel center box">
-                <div className="flex medel center gap">
+                <div className="flex wrap medel center gap">
 
 
                     <div className="uiInput">
+
+
                         <label>
                             <HiOutlinePhone />
                         </label>
@@ -113,11 +119,16 @@ function PresentAbbPrepction({ onAddPatient }) {
                             value={number}
                             type="tel"
                             placeholder="01812345678"
-                            onChange={(e) => setNumber(e.target.value)}
+                            onChange={(e) => {
+                                const v = e.target.value.replace(/\D/g, "").slice(0, 11);
+                                setNumber(v);
+                                if (v.length === 11) handleNext(v);
+                            }}
                         />
-                        <button onClick={handleNext} >
-                           <MdOutlineCheck />
+                        <button onClick={() => handleNext()}>
+                            <MdOutlineCheck />
                         </button>
+
                     </div>
 
 
@@ -127,7 +138,7 @@ function PresentAbbPrepction({ onAddPatient }) {
 
                     <div className="uiInput">
                         <label>
-                            <FaRegUser /> 
+                            <FaRegUser />
                         </label>
                         <br />
                         <input

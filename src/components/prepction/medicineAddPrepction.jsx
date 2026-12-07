@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from "react";
 import { GrAdd } from "react-icons/gr";
-import { TbCategory } from "react-icons/tb";
+import { BsCapsulePill } from "react-icons/bs";
+
 import { GiMedicines } from "react-icons/gi";
 import { MdAccessTime, MdOutlineEditNote, MdOutlineToday } from "react-icons/md";
 import { useRestApi } from "../../hooks/getjson/useRestApi";
@@ -91,8 +92,8 @@ export default function MedicineAddPrescription({ medicines = [], onAddMedicine 
 
             {/* Medicine */}
             <div className="uiInput dropdownOpen">
-                <label><TbCategory /></label>
-                <br />
+                <label><BsCapsulePill /></label>
+               
 
                 <input
                     type="text"

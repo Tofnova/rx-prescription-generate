@@ -1,6 +1,15 @@
 import React, { useState } from "react";
 import { toast } from "react-toastify";
 
+
+
+
+
+
+
+
+
+
 export default function CcOeADVX_ray({ on_CC_OE_ADV_XRY }) {
 
   // ============================================
@@ -107,7 +116,7 @@ export default function CcOeADVX_ray({ on_CC_OE_ADV_XRY }) {
     graph: avdGraph
   }
   // loop try function data in json
-  
+
   const handelAdvJsonData = () => {
     if (avdNotes) {
       setAdvJsonData(prev => [...prev, avdNotes]);
@@ -175,28 +184,43 @@ export default function CcOeADVX_ray({ on_CC_OE_ADV_XRY }) {
   return (
     <>
 
-      <div className="ccOg flex ">
+      <div className="ccOg flex wrap">
         {/* ================================== */}
         {/* =================C/C============== */}
         <fieldset>
+
+
+
           <legend>
             <span className="bigText">C/C</span>
           </legend>
+
+
+
           <div>
-            <div className="border padding">
-              {
-                 (
-                  <div className="fx animation">
-                    <input list="cclist" className="fxInput" type="text" placeholder="C/C Input Value" value={ccNotesData} onInput={(e) => setCcNotesData(e.target.value)} />
-                    <datalist id="cclist">
-                      <option value="1">1</option>
-                    </datalist>
-                    <butto onClick={handelJsonCC} className="fxBtn flex center medel">
-                      Add
-                    </butto>
-                  </div>
-                ) 
-              }
+            <div className="uiInput animation">
+              <input list="cclist" className="fxInput" type="text" placeholder="C/C Input Value" value={ccNotesData} onInput={(e) => setCcNotesData(e.target.value)} />
+              <span className="opction">
+                <input
+                  onChange={handleCcGraps}
+                  checked={ccgraps}
+                  type="checkbox" />
+              </span>
+              <datalist id="cclist">
+                <option value="1">1</option>
+              </datalist>
+              <button onClick={handelJsonCC}>
+                Add
+              </button>
+            </div>
+          </div>
+
+
+
+          <div className="padding flex beet">
+
+            <div>
+
               <ol type="i">
                 {
                   ccjsonData.map((item, index) => (
@@ -209,16 +233,34 @@ export default function CcOeADVX_ray({ on_CC_OE_ADV_XRY }) {
 
             </div>
 
-            <div className="border padding">
-              <p className="flex medel opction">
-                Enable graphs
-                <input
-                  onChange={handleCcGraps}
-                  checked={ccgraps}
-                  type="checkbox" />
+
+
+            <div className="padding">
+
+
+
+
+
+
+
+              {/* <p className="flex medel opction">
+
+                <div className="uiInput flex center medel">
+                  <label>
+                    Enable graphs
+                  </label>
+                  <input
+                    onChange={handleCcGraps}
+                    checked={ccgraps}
+                    type="checkbox" />
+                </div>
 
               </p>
-              <br />
+              <br /> */}
+
+
+
+
               {
                 ccgraps === true ?
                   (
@@ -262,41 +304,61 @@ export default function CcOeADVX_ray({ on_CC_OE_ADV_XRY }) {
               O/E
             </span>
           </legend>
-          <div className="border padding opction">
-          
+
+
+
+          <div>
+
             {
-            
-                (
-                  <div>
-                    <div className="flex mdel">
-                      <div className="fx animation">
-                        <input value={oeNotesData} type="text" placeholder="O/E Inputs Value" className="fxInput" onInput={(e) => setOeData(e.target.value)} />
-                        <button onClick={handelOeGobalCreate} className="fxBtn">
-                          Add
-                        </button>
-                      </div>
-                    </div>
-                    <div>
-                      <ol type="i">
-                        {
-                          oeJsonData.map((item, index) => (
-                            <li key={index}>{item}</li>
-                          ))
-                        }
-                      </ol>
+
+              (
+                <div>
+                  <div className="flex mdel">
+                    <div className="animation uiInput">
+                      <input value={oeNotesData} type="text" placeholder="O/E Inputs Value" className="fxInput" onInput={(e) => setOeData(e.target.value)} />
+                      <span className="opction">
+                        <input type="checkbox" onChange={(e) => setOEGrapsSetup(e.target.checked)} />
+                      </span>
+                      <button onClick={handelOeGobalCreate}>
+                        Add
+                      </button>
                     </div>
                   </div>
-                )
-               
+                  <div>
+                    <ol type="i">
+                      {
+                        oeJsonData.map((item, index) => (
+                          <li key={index}>{item}</li>
+                        ))
+                      }
+                    </ol>
+                  </div>
+                </div>
+              )
+
             }
           </div>
 
-          <div className="border padding">
-            <p className="flex medel">
+
+
+
+
+
+
+
+          <div className="padding">
+            {/* <p className="flex medel">
               Enable graphs
               <input type="checkbox" onChange={(e) => setOEGrapsSetup(e.target.checked)} />
             </p>
-            <br />
+            <br /> */}
+
+
+
+
+
+
+
             {
               oeGrapsSetup === true ? (
                 <div className="flex medel center cloman animation w100">
@@ -330,47 +392,53 @@ export default function CcOeADVX_ray({ on_CC_OE_ADV_XRY }) {
               ADV
             </span>
           </legend>
-          <div className="border padding opction">
-         
+          <div>
+
             {
-           
-                (
-                  <div>
-                    <div className="fx animation">
+
+              (
+                <div>
+                  <div className="uiInput animation">
+                    <input
+                      type="text"
+                      placeholder="AVD Input Notes"
+                      onInput={(e) => setAvdNotes(e.target.value)}
+                      className="fxInput"
+                      value={avdNotes}
+                    />
+                    <span className="opction">
                       <input
-                        type="text"
-                        placeholder="AVD Input Notes"
-                        onInput={(e) => setAvdNotes(e.target.value)}
-                        className="fxInput"
-                        value={avdNotes}
+                        type="checkbox"
+                        onInput={(e) => setAvdGraphSetup(e.target.checked)}
                       />
-                      <button onClick={handelAdvJsonData} className="fxBtn">
-                        Add
-                      </button>
-                    </div>
-                    <div>
-                      <ol type="i">
-                        {
-                          advJsonData.map((item, index) => (
-                            <li key={index}>{item}</li>
-                          ))
-                        }
-                      </ol>
-                    </div>
+                    </span>
+                    <button onClick={handelAdvJsonData}>
+                      Add
+                    </button>
                   </div>
-                ) 
+                  <div>
+                    <ol type="i">
+                      {
+                        advJsonData.map((item, index) => (
+                          <li key={index}>{item}</li>
+                        ))
+                      }
+                    </ol>
+                  </div>
+                </div>
+              )
             }
           </div>
 
-          <div className="border padding">
-            <p className="flex medel">
+          <div>
+            {/* <p className="flex medel">
               Enable Graph
               <input
                 type="checkbox"
                 onInput={(e) => setAvdGraphSetup(e.target.checked)}
               />
             </p>
-            <br />
+            <br /> */}
             {
               avdGraphSetup === true ?
                 (
@@ -401,26 +469,39 @@ export default function CcOeADVX_ray({ on_CC_OE_ADV_XRY }) {
         <fieldset>
           <legend>
             <span className="bigText">
-              X_Ray
+              X-Ray
             </span>
           </legend>
-          <div className="border padding ">
-            <p className="flex medel">
-              * OPG X-ray
-              <input type="checkbox" onChange={(e) => setOPG(e.target.checked)} />
-            </p>
+
+<div className="flex">
+
+          <div className="padding ">
+            <div className="uiInput">
+              <label>OPG X-ray</label>
+              <span className="opction">
+                <input type="checkbox" onChange={(e) => setOPG(e.target.checked)} />
+              </span>
+            </div>
             <p>
               {opg}
             </p>
           </div>
-          <div className="border padding">
-            <p className="flex medel">
-              * IOPA View
-              <input type="checkbox" onChange={(e) => setIopa(e.target.checked)} />
+
+<hr />
+
+
+          <div className="padding">
+            <div className="uiInput">
+              <label>
+                IOPA View
+              </label>
+              <span className="opction">
+                <input type="checkbox" onChange={(e) => setIopa(e.target.checked)} />
+              </span>
+            </div>
+            <p>
+              {iopa}
             </p>
-           <p>
-             {iopa}
-           </p>
             {
               iopaSetuo === true ?
                 (
@@ -445,6 +526,10 @@ export default function CcOeADVX_ray({ on_CC_OE_ADV_XRY }) {
                 ) : ("")
             }
           </div>
+
+
+</div>
+
         </fieldset>
         {/* ===================================== */}
 
